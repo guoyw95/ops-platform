@@ -1,0 +1,16 @@
+{
+  "name": "ascend-fae-ops",
+  "version": "1.0.0",
+  "private": true,
+  "description": "昇腾 FAE 算力运维平台（推理 / 训练 / 调优 / 排查）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ssh2": "^2.0.0"
+  }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>昇腾 FAE 算力运维平台</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">昇</div>
+      <div class="brand-text">
+        <div class="brand-title">昇腾 FAE</div>
+        <div class="brand-sub">算力运维平台</div>
+      </div>
+    </div>
+
+    <nav id="nav" class="nav"></nav>
+
+    <div class="conn-card">
+      <div class="conn-row">
+        <span id="connDot" class="dot off"></span>
+        <span id="connText">未连接服务器</span>
+      </div>
+      <div class="conn-meta" id="connMeta">未登录 · 请输入服务器 IP 和密码</div>
+      <div class="conn-actions">
+        <button class="btn sm" id="btnConnect">连接</button>
+        <button class="btn sm ghost" id="btnHosts" title="多机集群管理">主机</button>
+        <button class="btn sm ghost" id="btnDisconnect" disabled>断开</button>
+      </div>
+    </div>
+
+    <div class="side-foot">v1.0 · 登录后使用</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="crumb" id="crumb">推理部署</div>
+        <h1 id="pageTitle">推理部署</h1>
+        <p class="page-desc" id="pageDesc">环境检查 → 权重校验 → 容器创建 → 推理服务 → 一键总结</p>
+      </div>
+      <div class="topbar-right">
+        <span class="pill" id="pillServer">未连接</span>
+        <button class="link" id="btnLogout" title="退出登录">退出登录</button>
+        <button class="btn ghost" id="btnClearConsole">清空日志</button>
+      </div>
+    </header>
+
+    <div class="stage" id="stage"></div>
+
+    <section class="console" id="console">
+      <div class="console-resize" id="consoleResize" title="拖拽调节日志高度 · 双击恢复默认"></div>
+      <div class="console-head">
+        <div class="console-title">
+          <span class="console-led"></span>
+          执行日志
+          <span class="muted" id="consoleState">待执行</span>
+        </div>
+        <button class="link" id="btnToggleConsole">收起</button>
+      </div>
+      <pre id="consoleBody" class="console-body"></pre>
+    </section>
+  </main>
+</div>
+
+<div class="mask" id="mask">
+  <div class="modal" id="modal"></div>
+</div>
+
+<div class="auth-gate" id="authGate">
+  <div class="auth-card">
+    <div class="auth-logo">昇</div>
+    <h2>昇腾 FAE 算力运维平台</h2>
+    <p class="auth-sub">请先登录后进行操作</p>
+    <div class="field"><label for="authUser">用户名</label><input id="authUser" type="text" value="admin" autocomplete="username" /></div>
+    <div class="field"><label for="authPass">密码</label><input id="authPass" type="password" placeholder="登录密码" autocomplete="current-password" /></div>
+    <div class="auth-err" id="authErr"></div>
+    <button class="btn" id="authLogin">登 录</button>
+    <p class="auth-foot">登录态有效期 24 小时 · 账号由服务端配置</p>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
